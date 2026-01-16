@@ -1,0 +1,88 @@
+-- // DEBUGGER & SAFETY (Fixes the "Not Working" issue)
+local player = game.Players.LocalPlayer
+local pGui = player:WaitForChild("PlayerGui", 10)
+if not pGui then warn("Kron Hub Error: PlayerGui not found.") return end
+
+-- // CLEANUP PREVIOUS SESSIONS
+if pGui:FindFirstChild("KronHub_Custom_2026") then
+    pGui.KronHub_Custom_2026:Destroy()
+end
+
+-- // GUI CONSTRUCTION
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "KronHub_Custom_2026"
+screenGui.ResetOnSpawn = false -- Key for 2026 stability
+screenGui.Parent = pGui
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 450, 0, 350)
+mainFrame.Position = UDim2.new(0.5, -225, 0.5, -175)
+mainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+local corner = Instance.new("UICorner", mainFrame)
+corner.CornerRadius = UDim.new(0, 10)
+
+-- // HEADER
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Text = "KRON HUB: CUSTOM [REPAIRED]"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.Parent = mainFrame
+
+-- // CONTENT AREA
+local container = Instance.new("ScrollingFrame")
+container.Size = UDim2.new(1, -20, 1, -60)
+container.Position = UDim2.new(0, 10, 0, 50)
+container.BackgroundTransparency = 1
+container.CanvasSize = UDim2.new(0, 0, 1.5, 0)
+container.ScrollBarThickness = 2
+container.Parent = mainFrame
+
+local layout = Instance.new("UIListLayout", container)
+layout.Padding = UDim.new(0, 5)
+
+-- // FUNCTIONAL FEATURES
+local function addBtn(text, func)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(1, -5, 0, 35)
+    b.Text = text
+    b.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+    b.TextColor3 = Color3.new(1, 1, 1)
+    b.Font = Enum.Font.Gotham
+    b.Parent = container
+    b.MouseButton1Click:Connect(func)
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 6)
+end
+
+-- 1. Movement Fixes
+addBtn("Speed (50)", function() 
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        player.Character.Humanoid.WalkSpeed = 50 
+    end
+end)
+
+-- 2. Modern Teleports (2026 Coordinates)
+addBtn("TP: Wood R Us", function() 
+    player.Character:MoveTo(Vector3.new(270, 13, 15)) 
+end)
+
+addBtn("TP: Land Store", function() 
+    player.Character:MoveTo(Vector3.new(165, 14, 90)) 
+end)
+
+-- 3. Wood Tool (Auto-Tree Cleanup)
+addBtn("Remove Tiny Trees (Client)", function()
+    local trees = workspace:FindFirstChild("Trees") or workspace:FindFirstChild("Workspace"):FindFirstChild("Trees")
+    if trees then
+        for _, t in pairs(trees:GetChildren()) do t:Destroy() end
+    end
+end)
+
+print("Kron Hub Repaired Successfully")
